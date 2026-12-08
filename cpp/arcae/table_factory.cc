@@ -7,7 +7,7 @@
 /// to pyms.cc up until python-casacore 3.5.2
 /// - https://github.com/casacore/python-casacore/commits/v3.5.2/src/pyms.cc
 /// Parts of this code are relicensed here under the BSD-3 license
-/// available at https://github.com/ratt-ru/arcae/blob/main/LICENSE
+/// available at https://github.com/ska-sa/arcae/blob/main/LICENSE
 
 #include "arcae/table_factory.h"
 

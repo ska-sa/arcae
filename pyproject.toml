@@ -39,7 +39,7 @@ test = [
 arcae = "arcae.applications.entrypoint:main"
 
 [project.urls]
-Repository = "https://github.com/ratt-ru/arcae"
+Repository = "https://github.com/ska-sa/arcae"
 
 [build-system]
 requires = [

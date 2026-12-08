@@ -2,6 +2,11 @@
 History
 =======
 
+X.Y.Z (DD-MM-YYYY)
+------------------
+* Rewrite ``AGENTS.md`` as a contributor guide, and point the design document
+  at the current casacore patch files (:pr:`282`)
+
 0.5.9 (12-11-2026)
 ------------------
 * Upgrade to vcpkg 2026.10.16 and remove the cfitsio 4.1.0 overlay port in

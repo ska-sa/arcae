@@ -2,7 +2,7 @@
 
 How arcae provides GIL-free, multi-threaded access to CASA tables and exposes
 their contents as Apache Arrow tables. Paths below are relative to the
-[ratt-ru/arcae](https://github.com/ratt-ru/arcae) repository root.
+[ska-sa/arcae](https://github.com/ska-sa/arcae) repository root.
 This document only applies to the `0.4.0-dev` branch which contains
 true multi-threaded write support via the `FileLocker` changes. The `main` branch does not modify `FileLocker` and is only safe for
 multi-threaded reads. The exception is §3, which describes how `main` spreads

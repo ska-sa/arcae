@@ -41,7 +41,7 @@ is exactly what makes concurrent access unsafe: two threads touching "the same"
 table touch the same non-thread-safe storage managers.
 
 arcae patches this cache to be **thread-local**
-(`vcpkg/overlay-ports/casacore/001-casacore-cmake.patch`):
+(`vcpkg/overlay-ports/casacore/004-thread-local-table-cache.patch`):
 
 ```cpp
 -TableCache PlainTable::theirTableCache;
@@ -192,8 +192,9 @@ construction and finalises on destruction:
   otherwise run during stack unwinding and call `std::terminate`).
 
 Underneath, casacore's `FileLocker` is patched
-(`vcpkg/overlay-ports/casacore/001-casacore-cmake.patch`,
-`casa/IO/FileLocker.{cc,h}` and `casa/IO/LockFile.cc`) to provide
+(`vcpkg/overlay-ports/casacore/013-filelocker-multi-reader-single-writer.patch`
+on `0.4.0-dev`, touching `casa/IO/FileLocker.{cc,h}` and `casa/IO/LockFile.{cc,h}`)
+to provide
 **multi-reader / single-writer (MRSW)** semantics over the underlying `fcntl`
 advisory lock. The vanilla `FileLocker` cannot express this safely within one
 process because POSIX `fcntl` advisory locks are owned per *(process, inode)*: a
@@ -291,6 +292,6 @@ between arcae's statically-linked casacore and any separately-imported
 | Read path | `cpp/arcae/read_impl.{h,cc}`, `cpp/arcae/data_partition.{h,cc}`, `cpp/arcae/result_shape.{h,cc}`, `cpp/arcae/selection.h` |
 | Write path | `cpp/arcae/write_impl.{h,cc}` |
 | Type / descriptor handling | `cpp/arcae/type_traits.{h,cc}`, `cpp/arcae/descriptor.{h,cc}` |
-| Patched casacore (cache + locking) | `vcpkg/overlay-ports/casacore/001-casacore-cmake.patch` |
+| Patched casacore (cache + locking) | `vcpkg/overlay-ports/casacore/004-thread-local-table-cache.patch`, `013-filelocker-multi-reader-single-writer.patch` (`0.4.0-dev`) |
 | C++ tests | `cpp/tests/` (gtest) |
 | Python tests | `src/arcae/tests/` (pytest) |
